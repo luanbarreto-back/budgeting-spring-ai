@@ -23,6 +23,20 @@ usa IA para decidir qual função executar, cria ou consulta transações no ban
 O ponto central do projeto: **a IA não passa por cima da arquitetura**. As tools do modelo e os
 endpoints REST chamam os **mesmos use cases**, e as regras de negócio ficam no domínio.
 
+## Status de validação
+
+| Parte | Situação |
+|---|---|
+| REST de transações (criar, listar, saldo, validações) | ✅ Testado manualmente e por testes automatizados |
+| Domínio, use cases e tools (`BudgetingTools`) | ✅ Cobertos por testes automatizados (`./gradlew test`) |
+| Fluxo de IA: `ChatClient`, Tool Calling, transcrição e voz (`/api/assistant/*`) | ⚠️ **Implementado, mas ainda não testado com uma chave real da OpenAI** |
+
+O fluxo de IA depende da variável de ambiente `OPENAI_API_KEY` com uma chave válida e crédito na conta.
+Sem ela, a aplicação sobe normalmente (usando um valor qualquer na variável), o REST funciona e os testes
+passam, mas os endpoints `/api/assistant/text` e `/api/assistant/voice` retornam erro `502`, pois o provedor
+recusa a chave. Os nomes de propriedades e as chamadas da integração com a OpenAI seguem a documentação do
+Spring AI 1.1, mas podem precisar de ajustes na primeira execução com a chave real.
+
 ## Arquitetura
 
 | Camada | Pacote | Responsabilidade |
@@ -69,7 +83,7 @@ o console fica em `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:bud
 
 ## Como testar o fluxo principal
 
-**1) Sem áudio (mais barato)** — veja o arquivo `requests.http` ou:
+**1) Sem áudio (mais barato)** *(requer `OPENAI_API_KEY` real; ainda não validado neste projeto)* — veja o arquivo `requests.http` ou:
 
 ```bash
 curl -X POST http://localhost:8080/api/assistant/text \
@@ -81,7 +95,7 @@ curl -X POST http://localhost:8080/api/assistant/text \
   -d '{"message":"Quanto eu gastei esse mês?"}'
 ```
 
-**2) Com áudio** — grave um comando de voz (`comando.mp3`) e envie:
+**2) Com áudio** *(requer `OPENAI_API_KEY` real; ainda não validado neste projeto)* — grave um comando de voz (`comando.mp3`) e envie:
 
 ```bash
 curl -X POST http://localhost:8080/api/assistant/voice \
@@ -92,7 +106,7 @@ curl -X POST http://localhost:8080/api/assistant/voice \
 A resposta é um MP3 (`resposta.mp3`). Os headers `X-Transcript` e `X-Answer-Text` trazem o que foi
 entendido e o texto respondido (codificados em URL por causa dos acentos).
 
-**3) REST direto** (sem IA): `POST/GET /api/transactions` e `GET /api/transactions/balance` (veja `requests.http`).
+**3) REST direto** (sem IA, não precisa de chave real — já validado): `POST/GET /api/transactions` e `GET /api/transactions/balance` (veja `requests.http`).
 
 **4) Testes automatizados** (não precisam de chave real):
 
