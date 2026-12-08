@@ -1,0 +1,32 @@
+### Registrar uma despesa
+POST http://localhost:8080/api/transactions
+Content-Type: application/json
+
+{ "type": "EXPENSE", "description": "mercado", "category": "Alimentação", "amount": 50.00 }
+
+### Registrar uma receita com data
+POST http://localhost:8080/api/transactions
+Content-Type: application/json
+
+{ "type": "INCOME", "description": "salário", "category": "Salário", "amount": 3000, "date": "2026-12-05" }
+
+### Listar transações do mês atual
+GET http://localhost:8080/api/transactions
+
+### Listar só despesas de Alimentação
+GET http://localhost:8080/api/transactions?type=EXPENSE&category=alimentacao
+
+### Saldo do mês atual
+GET http://localhost:8080/api/transactions/balance
+
+### Assistente por TEXTO (testa o Tool Calling sem áudio)
+POST http://localhost:8080/api/assistant/text
+Content-Type: application/json
+
+{ "message": "Gastei 35 reais de uber ontem" }
+
+### Assistente por TEXTO: consulta
+POST http://localhost:8080/api/assistant/text
+Content-Type: application/json
+
+{ "message": "Quanto eu gastei esse mês?" }
