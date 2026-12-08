@@ -33,14 +33,14 @@ Infraestrutura	...infrastructure.persistence	Adaptador JPA (TransactionEntity, J
 	...infrastructure.ai	BudgetingTools (@Tool), BudgetAssistant (ChatClient), VoiceAssistantService, AssistantController
 Melhoria implementada
 
-✏️ Ajuste este trecho com a SUA melhoria (o desafio pede que a entrega reflita suas escolhas). Sugestão do que já vem neste projeto, para você descrever com suas palavras:
+Evoluí a base do projeto com foco em robustez e facilidade de teste:
 
-Validações no domínio (valor > 0, descrição obrigatória, categoria padrão "Outros") — valem para REST e para a IA.
+Validações no domínio (valor maior que zero, descrição obrigatória, categoria padrão "Outros"), que valem tanto para o REST quanto para a IA.
 Nova ferramenta de consulta de saldo (consultarSaldo): receitas, despesas, saldo e despesas por categoria.
 Endpoint de texto (POST /api/assistant/text) para testar o Tool Calling sem gastar com áudio.
-Filtro de categoria sem acento/caixa (alimentacao encontra Alimentação), útil para voz.
+Filtro de categoria sem acento nem maiúsculas (alimentacao encontra Alimentação), útil para comandos de voz.
 Tratamento de erros padronizado (ProblemDetail), incluindo falhas do provedor de IA (HTTP 502).
-Testes sem depender da OpenAI (domínio, use cases, tools e REST).
+Testes automatizados que não dependem da OpenAI (domínio, use cases, tools e REST).
 Tecnologias
 
 Java 17+, Spring Boot 3.5, Spring AI 1.1 (ChatClient, Tool Calling, TranscriptionModel, TextToSpeechModel), OpenAI (chat gpt-4o-mini, whisper-1, gpt-4o-mini-tts), Spring Data JPA + H2, Bean Validation, Gradle, JUnit 5.
